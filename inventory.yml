@@ -1,0 +1,96 @@
+---
+all:
+  children:
+    linux_servers:
+      children:
+        company:
+          vars:
+            company_name: DevCore
+          children:
+            production:
+              vars:
+                environment_type: production
+                ansible_become: true
+                timezone: Asia/Tehran
+              children:
+                production_webservers:
+                  hosts:
+                    frontend_primary:
+                      ansible_host: 10.10.1.11
+                      ansible_port: 2222
+                    web02:
+                      ansible_host: 10.10.1.12
+
+                production_apiservers:
+                  hosts:
+                    api01:
+                      ansible_host: 10.10.1.20
+                    api02:
+                      ansible_host: 10.10.1.21
+
+                production_databases:
+                  vars:
+                    service_name: postgresql
+                  hosts:
+                    database_primary:
+                      ansible_host: 10.10.1.30
+                      ansible_port: 2223
+                      ansible_ssh_private_key_file: ~/.ssh/db_key
+                    db02:
+                      ansible_host: 10.10.1.31
+
+                production_proxies:
+                  hosts:
+                    proxy01:
+                      ansible_host: 10.10.1.40
+
+                production_monitoring:
+                  hosts:
+                    prometheus_server:
+                      ansible_host: 10.10.1.50
+
+            development:
+              vars:
+                environment_type: development
+                debug_mode: true
+              children:
+                development_webservers:
+                  hosts:
+                    web-dev01:
+                      ansible_host: 10.20.1.11
+
+                development_apiservers:
+                  hosts:
+                    api-dev01:
+                      ansible_host: 10.20.1.20
+                      ansible_port: 2224
+
+                development_databases:
+                  hosts:
+                    db-dev01:
+                      ansible_host: 10.20.1.30
+
+            staging:
+              vars:
+                environment_type: staging
+                debug_mode: true
+              children:
+                staging_webservers:
+                  hosts:
+                    web-stage01:
+                      ansible_host: 10.30.1.11
+
+                staging_apiservers:
+                  hosts:
+                    api-stage01:
+                      ansible_host: 10.30.1.20
+
+                staging_databases:
+                  hosts:
+                    db-stage01:
+                      ansible_host: 10.30.1.30
+
+                staging_monitoring:
+                  hosts:
+                    prometheus-stage01:
+                      ansible_host: 10.30.1.50
