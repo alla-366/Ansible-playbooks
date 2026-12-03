@@ -1,0 +1,27 @@
+---
+- name: Install development tools
+  ansible.builtin.package:
+    name:
+      - git
+    state: present
+
+- name: Install Java on Debian
+  ansible.builtin.apt:
+    name: openjdk-21-jdk
+    state: present
+  when: ansible_os_family == "Debian"
+
+- name: Install Java on RedHat
+  ansible.builtin.dnf:
+    name: java-21-openjdk-devel
+    state: present
+  when: ansible_os_family == "RedHat"
+
+- name: Check Java version
+  ansible.builtin.command: java -version
+  register: java_check
+  changed_when: false
+
+- name: Display Java version
+  ansible.builtin.debug:
+    var: java_check.stderr
