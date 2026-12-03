@@ -1,1 +1,40 @@
 
+---
+- name: DevCore Infrastructure Deployment
+  hosts: linux_servers
+  become: true
+  gather_facts: true
+
+  vars_files:
+    - vars/all.yml
+
+  pre_tasks:
+
+    - name: Validate operating system
+      ansible.builtin.assert:
+        that:
+          - ansible_os_family in ["Debian", "RedHat"]
+        fail_msg: "Unsupported operating system"
+
+    - name: Display system information
+      ansible.builtin.debug:
+        msg:
+          - "Hostname: {{ ansible_hostname }}"
+          - "Distribution: {{ ansible_distribution }}"
+          - "OS Family: {{ ansible_os_family }}"
+          - "Version: {{ ansible_distribution_version }}"
+
+  tasks:
+
+    - name: Install prerequisites
+      ansible.builtin.import_tasks: tasks/prerequisites.yml
+
+    - name: Install Docker
+      ansible.builtin.import_tasks: tasks/docker.yml
+
+    - name: Deploy monitoring containers
+      ansible.builtin.import_tasks: tasks/monitoring.yml
+
+    - name: Install development tools
+      ansible.builtin.import_tasks: tasks/development.yml
+      
