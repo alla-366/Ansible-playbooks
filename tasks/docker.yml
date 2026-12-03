@@ -1,0 +1,16 @@
+---
+# Debian / Ubuntu:
+# Configure Docker official APT repository
+# Install docker-ce, docker-ce-cli,
+# containerd.io and docker-compose-plugin
+#
+# CentOS / Rocky:
+# Configure Docker official RPM repository
+# Install docker-ce, docker-ce-cli,
+# containerd.io and docker-compose-plugin
+
+- name: Enable Docker service
+  ansible.builtin.service:
+    name: docker
+    state: started
+    enabled: true
