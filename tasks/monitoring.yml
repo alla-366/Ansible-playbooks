@@ -1,0 +1,25 @@
+---
+- name: Run Node Exporter
+  community.docker.docker_container:
+    name: node-exporter
+    image: "prom/node-exporter:{{ node_exporter_version }}"
+    state: started
+    restart_policy: unless-stopped
+    ports:
+      - "{{ node_exporter_port }}:9100"
+    network_mode: host
+
+- name: Run cAdvisor
+  community.docker.docker_container:
+    name: cadvisor
+    image: "ghcr.io/google/cadvisor:{{ cadvisor_version }}"
+    state: started
+    restart_policy: unless-stopped
+    ports:
+      - "{{ cadvisor_port }}:8080"
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker:/var/lib/docker:ro
+      - /dev/disk:/dev/disk:ro
