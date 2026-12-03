@@ -1,0 +1,32 @@
+---
+- name: Update APT cache
+  ansible.builtin.apt:
+    update_cache: true
+    cache_valid_time: 3600
+  when: ansible_os_family == "Debian"
+
+- name: Update DNF cache
+  ansible.builtin.dnf:
+    update_cache: true
+  when: ansible_os_family == "RedHat"
+
+- name: Install Debian prerequisites
+  ansible.builtin.apt:
+    name:
+      - ca-certificates
+      - curl
+      - gnupg
+      - tar
+      - gzip
+    state: present
+  when: ansible_os_family == "Debian"
+
+- name: Install RedHat prerequisites
+  ansible.builtin.package:
+    name:
+      - ca-certificates
+      - curl
+      - tar
+      - gzip
+    state: present
+  when: ansible_os_family == "RedHat"
